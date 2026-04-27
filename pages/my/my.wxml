@@ -4,14 +4,12 @@
     <view class="user-bg"></view>
     <view class="user-info">
       <view class="avatar-wrap">
-        <image class="avatar" src="{{userInfo.avatar || '/images/default-avatar.png'}}" mode="aspectFill" wx:if="{{userInfo.avatar}}"/>
-        <view class="avatar-placeholder" wx:else>
+        <view class="avatar-placeholder">
           <text class="placeholder-icon">👤</text>
         </view>
       </view>
       <view class="user-detail">
-        <text class="nickname">{{userInfo.nickName}}</text>
-        <button class="login-btn" open-type="getUserInfo" bindgetuserinfo="getUserInfo" wx:if="{{!userInfo.avatar}}">点击登录</button>
+        <text class="nickname">微信用户</text>
       </view>
     </view>
   </view>

@@ -89,15 +89,15 @@
     <view class="price-detail">
       <view class="price-item">
         <text class="price-label">商品金额</text>
-        <text class="price-value">¥{{order.goodsAmount.toFixed(2)}}</text>
+        <text class="price-value">¥{{order.goodsAmountText}}</text>
       </view>
       <view class="price-item">
         <text class="price-label">配送费</text>
-        <text class="price-value">¥{{order.deliveryFee.toFixed(2)}}</text>
+        <text class="price-value">¥{{order.deliveryFeeText}}</text>
       </view>
       <view class="price-item total-row">
         <text class="price-label">实付金额</text>
-        <text class="price-value total-price">¥{{order.totalAmount.toFixed(2)}}</text>
+        <text class="price-value total-price">¥{{order.totalAmountText}}</text>
       </view>
     </view>
   </view>

@@ -24,8 +24,14 @@ Page({
     const order = orders.find(item => item.id === id)
     
     if (order) {
+      const orderWithFormat = {
+        ...order,
+        goodsAmountText: order.goodsAmount.toFixed(2),
+        deliveryFeeText: order.deliveryFee.toFixed(2),
+        totalAmountText: order.totalAmount.toFixed(2)
+      }
       this.setData({
-        order: order
+        order: orderWithFormat
       })
     }
   },

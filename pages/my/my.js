@@ -81,17 +81,6 @@ Page({
     })
   },
 
-  getUserInfo(e) {
-    if (e.detail.userInfo) {
-      this.setData({
-        userInfo: {
-          avatar: e.detail.userInfo.avatarUrl,
-          nickName: e.detail.userInfo.nickName
-        }
-      })
-    }
-  },
-
   goToOrder(e) {
     const tab = e.currentTarget.dataset.tab
     wx.switchTab({

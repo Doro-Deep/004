@@ -1,14 +1,11 @@
+const { shopInfo } = require('./data/mock-data.js')
+
 App({
   globalData: {
     userInfo: null,
     cart: [],
     orders: [],
-    shopInfo: {
-      name: '校园美食',
-      logo: '/images/logo.png',
-      phone: '13800138000',
-      address: '学生餐厅一楼'
-    }
+    shopInfo: shopInfo
   },
 
   onLaunch: function () {
