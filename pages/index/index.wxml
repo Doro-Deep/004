@@ -1,0 +1,93 @@
+<view class="container">
+  <!-- 轮播图 -->
+  <swiper class="banner-swiper" indicator-dots="true" autoplay="true" interval="3000" duration="500">
+    <swiper-item wx:for="{{bannerList}}" wx:key="id">
+      <image class="banner-image" src="{{item.image}}" mode="aspectFill" bindtap="onBannerTap" data-link="{{item.link}}"></image>
+    </swiper-item>
+  </swiper>
+
+  <!-- 商家信息 -->
+  <view class="shop-info card">
+    <view class="shop-header">
+      <image class="shop-logo" src="{{shopInfo.logo}}" mode="aspectFill"></image>
+      <view class="shop-name">{{shopInfo.name}}</view>
+    </view>
+    <view class="shop-details">
+      <view class="shop-item">
+        <text class="shop-label">营业时间：</text>
+        <text class="shop-value">{{shopInfo.businessHours}}</text>
+      </view>
+      <view class="shop-item">
+        <text class="shop-label">起送价：</text>
+        <text class="shop-value">¥{{shopInfo.minOrderAmount}}</text>
+      </view>
+      <view class="shop-item">
+        <text class="shop-label">配送费：</text>
+        <text class="shop-value">¥{{shopInfo.deliveryFee}}</text>
+      </view>
+      <view class="shop-item">
+        <text class="shop-label">配送时间：</text>
+        <text class="shop-value">{{shopInfo.deliveryTime}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分类和商品区域 -->
+  <view class="content-area">
+    <!-- 左侧分类 -->
+    <scroll-view class="category-scroll" scroll-y="true">
+      <view class="category-item {{currentCategoryId === 0 ? 'active' : ''}}" 
+            bindtap="onCategoryTap" 
+            data-id="0">
+        <text class="category-icon">⭐</text>
+        <text class="category-name">全部</text>
+      </view>
+      <view class="category-item {{currentCategoryId === item.id ? 'active' : ''}}" 
+            wx:for="{{categoryList}}" 
+            wx:key="id" 
+            bindtap="onCategoryTap" 
+            data-id="{{item.id}}">
+        <text class="category-icon">{{item.icon}}</text>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </scroll-view>
+
+    <!-- 右侧商品列表 -->
+    <scroll-view class="product-scroll" scroll-y="true" scroll-top="{{scrollTop}}">
+      <view class="product-list">
+        <view class="product-item" wx:for="{{filteredProducts}}" wx:key="id">
+          <view class="product-image-wrap" bindtap="goToProductDetail" data-id="{{item.id}}">
+            <image class="product-image" src="{{item.image}}" mode="aspectFill"></image>
+            <view class="product-tags" wx:if="{{item.tags.length > 0}}">
+              <text class="tag tag-{{tag}}" wx:for="{{item.tags}}" wx:key="index" wx:for-item="tag">
+                {{tag === 'hot' ? '热销' : tag === 'new' ? '新品' : tag === 'discount' ? '特价' : ''}}
+              </text>
+            </view>
+          </view>
+          <view class="product-info" bindtap="goToProductDetail" data-id="{{item.id}}">
+            <view class="product-name">{{item.name}}</view>
+            <view class="product-desc text-ellipsis">{{item.description}}</view>
+            <view class="product-sales">月售{{item.sales}}份</view>
+            <view class="product-bottom">
+              <view class="price-wrap">
+                <text class="price current-price">{{item.price}}</text>
+                <text class="price original-price" wx:if="{{item.originalPrice > item.price}}">¥{{item.originalPrice}}</text>
+              </view>
+              <view class="add-btn" catchtap="addToCart" data-id="{{item.id}}">
+                <text class="add-icon">+</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+
+<!-- 购物车悬浮按钮 -->
+<view class="cart-float" wx:if="{{cartCount > 0}}" bindtap="goToCart">
+  <view class="cart-icon">
+    <text class="cart-text">🛒</text>
+    <view class="cart-badge">{{cartCount}}</view>
+  </view>
+</view>

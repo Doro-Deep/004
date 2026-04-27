@@ -1,0 +1,78 @@
+<view class="container">
+  <!-- 商品图片 -->
+  <view class="product-image-wrap">
+    <image class="product-image" src="{{product.image}}" mode="aspectFill"></image>
+    <view class="product-tags" wx:if="{{product.tags && product.tags.length > 0}}">
+      <text class="tag tag-{{tag}}" wx:for="{{product.tags}}" wx:key="index" wx:for-item="tag">
+        {{tag === 'hot' ? '热销' : tag === 'new' ? '新品' : tag === 'discount' ? '特价' : ''}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 商品信息 -->
+  <view class="product-info card">
+    <view class="product-name">{{product.name}}</view>
+    <view class="product-desc">{{product.description}}</view>
+    <view class="price-row">
+      <view class="price-wrap">
+        <text class="price current-price">{{product.price}}</text>
+        <text class="price original-price" wx:if="{{product.originalPrice > product.price}}">¥{{product.originalPrice}}</text>
+      </view>
+      <view class="sales-info">
+        <text class="sales-text">月售{{product.sales}}份</text>
+        <text class="stock-text">库存{{product.stock}}份</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数量选择 -->
+  <view class="quantity-section card">
+    <view class="section-header">购买数量</view>
+    <view class="quantity-stepper">
+      <view class="stepper-btn {{quantity <= 1 ? 'disabled' : ''}}" bindtap="decreaseQuantity">
+        <text class="stepper-text">-</text>
+      </view>
+      <view class="stepper-value">{{quantity}}</view>
+      <view class="stepper-btn plus" bindtap="increaseQuantity">
+        <text class="stepper-text">+</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品详情 -->
+  <view class="detail-section card">
+    <view class="section-header">商品详情</view>
+    <view class="detail-content">
+      <view class="detail-item">
+        <text class="detail-label">商品名称</text>
+        <text class="detail-value">{{product.name}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">商品描述</text>
+        <text class="detail-value">{{product.description}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">月售数量</text>
+        <text class="detail-value">{{product.sales}}份</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">库存数量</text>
+        <text class="detail-value">{{product.stock}}份</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 底部操作栏 -->
+<view class="bottom-bar">
+  <view class="bar-item cart-btn" bindtap="goToCart">
+    <view class="bar-icon">
+      <text class="icon-text">🛒</text>
+      <view class="cart-badge" wx:if="{{cartCount > 0}}">{{cartCount}}</view>
+    </view>
+    <text class="bar-text">购物车</text>
+  </view>
+  <view class="bar-item add-cart-btn" bindtap="addToCart">
+    <text class="bar-text">加入购物车</text>
+  </view>
+</view>

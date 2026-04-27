@@ -1,0 +1,117 @@
+<view class="container" wx:if="{{order.id}}">
+  <!-- 订单状态 -->
+  <view class="status-section">
+    <view class="status-icon">
+      <text class="icon-text">{{order.status === 3 ? '✓' : '⏳'}}</text>
+    </view>
+    <view class="status-info">
+      <text class="status-title {{order.status === 3 ? 'complete' : ''}}">{{order.statusText}}</text>
+      <text class="status-desc" wx:if="{{order.status === 0}}">商家正在接单中，请耐心等待</text>
+      <text class="status-desc" wx:if="{{order.status === 1}}">商家已接单，正在准备餐品</text>
+      <text class="status-desc" wx:if="{{order.status === 2}}">骑手已取餐，正在配送中</text>
+      <text class="status-desc" wx:if="{{order.status === 3}}">订单已完成，感谢您的惠顾</text>
+    </view>
+  </view>
+
+  <!-- 收货地址 -->
+  <view class="section card">
+    <view class="section-header">
+      <text class="header-icon">📍</text>
+      <text class="header-title">收货地址</text>
+    </view>
+    <view class="address-info">
+      <view class="address-row">
+        <text class="address-name">{{order.address.name}}</text>
+        <text class="address-phone">{{order.address.phone}}</text>
+      </view>
+      <view class="address-detail">{{order.address.address}}</view>
+    </view>
+  </view>
+
+  <!-- 店铺信息 -->
+  <view class="section card">
+    <view class="shop-header">
+      <image class="shop-logo" src="{{order.shopInfo.logo}}" mode="aspectFill"/>
+      <view class="shop-info">
+        <text class="shop-name">{{order.shopInfo.name}}</text>
+        <text class="shop-time">配送时间：约{{order.shopInfo.deliveryTime}}</text>
+      </view>
+      <view class="contact-btn" bindtap="contactShop">
+        <text class="contact-text">联系商家</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="section card">
+    <view class="section-header">
+      <text class="header-icon">🍜</text>
+      <text class="header-title">商品清单</text>
+    </view>
+    <view class="goods-list">
+      <view class="goods-item" wx:for="{{order.items}}" wx:key="id">
+        <image class="goods-image" src="{{item.image}}" mode="aspectFill"/>
+        <view class="goods-info">
+          <view class="goods-name">{{item.name}}</view>
+          <view class="goods-bottom">
+            <text class="price goods-price">{{item.price}}</text>
+            <text class="goods-count">x{{item.quantity}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="section card">
+    <view class="section-header">
+      <text class="header-icon">📝</text>
+      <text class="header-title">订单信息</text>
+    </view>
+    <view class="order-info-list">
+      <view class="info-item">
+        <text class="info-label">订单编号</text>
+        <text class="info-value">{{order.id}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">下单时间</text>
+        <text class="info-value">{{order.createTime}}</text>
+      </view>
+      <view class="info-item" wx:if="{{order.remark}}">
+        <text class="info-label">备注</text>
+        <text class="info-value">{{order.remark}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 价格明细 -->
+  <view class="section card">
+    <view class="price-detail">
+      <view class="price-item">
+        <text class="price-label">商品金额</text>
+        <text class="price-value">¥{{order.goodsAmount.toFixed(2)}}</text>
+      </view>
+      <view class="price-item">
+        <text class="price-label">配送费</text>
+        <text class="price-value">¥{{order.deliveryFee.toFixed(2)}}</text>
+      </view>
+      <view class="price-item total-row">
+        <text class="price-label">实付金额</text>
+        <text class="price-value total-price">¥{{order.totalAmount.toFixed(2)}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 底部操作栏 -->
+<view class="bottom-bar" wx:if="{{order.id && order.status === 0}}">
+  <view class="action-btn cancel-btn" bindtap="cancelOrder">取消订单</view>
+  <view class="action-btn contact-btn" bindtap="contactShop">联系商家</view>
+</view>
+
+<!-- 空状态 -->
+<view class="empty-state" wx:else>
+  <view class="empty-icon">📋</view>
+  <view class="empty-text">订单不存在</view>
+  <view class="go-order-btn" bindtap="goToOrderList">查看订单</view>
+</view>
