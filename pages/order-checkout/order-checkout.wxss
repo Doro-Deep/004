@@ -1,0 +1,229 @@
+.container {
+  padding-bottom: 120rpx;
+}
+
+/* 公共模块 */
+.section {
+  margin: 20rpx;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.title-text {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.title-count {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 12rpx;
+}
+
+.title-hint {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 12rpx;
+}
+
+/* 地址表单 */
+.address-form {
+  padding-top: 10rpx;
+}
+
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.form-item-textarea {
+  align-items: flex-start;
+}
+
+.form-label {
+  width: 160rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.form-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.form-textarea {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+  min-height: 80rpx;
+}
+
+/* 配送信息 */
+.delivery-info {
+  padding-top: 10rpx;
+}
+
+.delivery-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx 0;
+}
+
+.delivery-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.delivery-value {
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 商品列表 */
+.goods-list {
+  padding-top: 10rpx;
+}
+
+.goods-item {
+  display: flex;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.goods-item:last-child {
+  border-bottom: none;
+}
+
+.goods-image {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  margin-right: 20rpx;
+}
+
+.goods-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.goods-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.goods-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.goods-price {
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+.goods-count {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 备注 */
+.remark-wrap {
+  padding-top: 10rpx;
+}
+
+.remark-input {
+  width: 100%;
+  min-height: 100rpx;
+  font-size: 28rpx;
+  color: #333;
+  background-color: #f8f8f8;
+  border-radius: 8rpx;
+  padding: 16rpx;
+  box-sizing: border-box;
+}
+
+/* 价格明细 */
+.price-detail {
+  padding-top: 10rpx;
+}
+
+.price-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+}
+
+.price-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.price-value {
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 底部结算栏 */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100rpx;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+  z-index: 100;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+}
+
+.bar-left {
+  display: flex;
+  align-items: baseline;
+}
+
+.total-label {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.total-price {
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.bar-right {
+  display: flex;
+  align-items: center;
+}
+
+.submit-btn {
+  padding: 16rpx 60rpx;
+  background-color: #ff6b00;
+  border-radius: 50rpx;
+}
+
+.submit-text {
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: bold;
+}
