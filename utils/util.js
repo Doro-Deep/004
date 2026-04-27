@@ -1,17 +1,34 @@
-const formatTime = date => {
-  const year = date.getFullYear()
-  const month = date.getMonth() + 1
-  const day = date.getDate()
-  const hour = date.getHours()
-  const minute = date.getMinutes()
-  const second = date.getSeconds()
-
-  return `${[year, month, day].map(formatNumber).join('/')} ${[hour, minute, second].map(formatNumber).join(':')}`
-}
-
 const formatNumber = n => {
+  if (typeof n !== 'number' || isNaN(n)) {
+    return '00'
+  }
   n = n.toString()
   return n[1] ? n : `0${n}`
+}
+
+const formatTime = date => {
+  if (!date || !(date instanceof Date)) {
+    console.error('formatTime 参数无效:', date)
+    return ''
+  }
+
+  try {
+    const year = date.getFullYear()
+    const month = date.getMonth() + 1
+    const day = date.getDate()
+    const hour = date.getHours()
+    const minute = date.getMinutes()
+
+    if (isNaN(year) || isNaN(month) || isNaN(day) || isNaN(hour) || isNaN(minute)) {
+      console.error('formatTime 日期解析失败')
+      return ''
+    }
+
+    return [year, month, day].map(formatNumber).join('-') + ' ' + [hour, minute].map(formatNumber).join(':')
+  } catch (e) {
+    console.error('formatTime 格式化失败:', e)
+    return ''
+  }
 }
 
 const showToast = (title, icon = 'none') => {
