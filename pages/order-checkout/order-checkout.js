@@ -51,7 +51,10 @@ Page({
 
     this.setData({
       goodsAmount: goodsAmount,
+      goodsAmountText: goodsAmount.toFixed(2),
+      deliveryFeeText: deliveryFee.toFixed(2),
       totalAmount: totalAmount,
+      totalAmountText: totalAmount.toFixed(2),
       totalCount: totalCount
     })
   },
