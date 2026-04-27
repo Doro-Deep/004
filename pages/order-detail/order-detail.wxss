@@ -1,0 +1,312 @@
+.container {
+  padding-bottom: 120rpx;
+}
+
+/* 订单状态 */
+.status-section {
+  background: linear-gradient(135deg, #ff6b00 0%, #ff8c33 100%);
+  padding: 40rpx 30rpx;
+  display: flex;
+  align-items: center;
+}
+
+.status-icon {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+}
+
+.icon-text {
+  font-size: 48rpx;
+  color: #fff;
+}
+
+.status-info {
+  flex: 1;
+}
+
+.status-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 8rpx;
+}
+
+.status-title.complete {
+  color: #fff;
+}
+
+.status-desc {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 公共模块 */
+.section {
+  margin: 20rpx;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.header-icon {
+  font-size: 32rpx;
+  margin-right: 12rpx;
+}
+
+.header-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 收货地址 */
+.address-info {
+  padding: 20rpx 0 0;
+}
+
+.address-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.address-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 24rpx;
+}
+
+.address-phone {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.address-detail {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+/* 店铺信息 */
+.shop-header {
+  display: flex;
+  align-items: center;
+}
+
+.shop-logo {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 12rpx;
+  margin-right: 16rpx;
+}
+
+.shop-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.shop-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 6rpx;
+}
+
+.shop-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.contact-btn {
+  padding: 12rpx 28rpx;
+  border: 2rpx solid #ff6b00;
+  border-radius: 50rpx;
+}
+
+.contact-text {
+  font-size: 24rpx;
+  color: #ff6b00;
+}
+
+/* 商品列表 */
+.goods-list {
+  padding-top: 10rpx;
+}
+
+.goods-item {
+  display: flex;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.goods-item:last-child {
+  border-bottom: none;
+}
+
+.goods-image {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  margin-right: 20rpx;
+}
+
+.goods-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.goods-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.goods-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.goods-price {
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+.goods-count {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 订单信息 */
+.order-info-list {
+  padding-top: 10rpx;
+}
+
+.info-item {
+  display: flex;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  width: 160rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.info-value {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 价格明细 */
+.price-detail {
+  padding-top: 10rpx;
+}
+
+.price-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12rpx 0;
+}
+
+.price-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.price-value {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.total-row {
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f0f0f0;
+  margin-top: 8rpx;
+}
+
+.total-price {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ff6b00;
+}
+
+/* 底部操作栏 */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100rpx;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+  z-index: 100;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+}
+
+.action-btn {
+  padding: 16rpx 48rpx;
+  border-radius: 50rpx;
+  font-size: 28rpx;
+  margin-left: 20rpx;
+}
+
+.cancel-btn {
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+.contact-btn {
+  background-color: #ff6b00;
+  color: #fff;
+}
+
+/* 空状态 */
+.empty-state {
+  padding-top: 200rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.empty-icon {
+  font-size: 160rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 40rpx;
+}
+
+.go-order-btn {
+  padding: 16rpx 60rpx;
+  background-color: #ff6b00;
+  color: #fff;
+  border-radius: 50rpx;
+  font-size: 28rpx;
+}

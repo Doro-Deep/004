@@ -1,0 +1,97 @@
+<view class="container">
+  <!-- 收货地址 -->
+  <view class="section card">
+    <view class="section-title">
+      <text class="title-text">收货地址</text>
+    </view>
+    <view class="address-form">
+      <view class="form-item">
+        <text class="form-label">收货人</text>
+        <input class="form-input" placeholder="请输入姓名" value="{{address.name}}" bindinput="onNameInput" maxlength="20"/>
+      </view>
+      <view class="form-item">
+        <text class="form-label">联系电话</text>
+        <input class="form-input" placeholder="请输入手机号" value="{{address.phone}}" bindinput="onPhoneInput" type="number" maxlength="11"/>
+      </view>
+      <view class="form-item form-item-textarea">
+        <text class="form-label">收货地址</text>
+        <textarea class="form-textarea" placeholder="请输入详细地址，如：宿舍3号楼301室" value="{{address.address}}" bindinput="onAddressInput" maxlength="100"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- 配送信息 -->
+  <view class="section card">
+    <view class="section-title">
+      <text class="title-text">配送信息</text>
+    </view>
+    <view class="delivery-info">
+      <view class="delivery-item">
+        <text class="delivery-label">配送时间</text>
+        <text class="delivery-value">立即配送（约{{shopInfo.deliveryTime}}）</text>
+      </view>
+      <view class="delivery-item">
+        <text class="delivery-label">配送费</text>
+        <text class="price delivery-value">{{deliveryFee}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="section card">
+    <view class="section-title">
+      <text class="title-text">商品清单</text>
+      <text class="title-count">共{{totalCount}}件</text>
+    </view>
+    <view class="goods-list">
+      <view class="goods-item" wx:for="{{cartItems}}" wx:key="id">
+        <image class="goods-image" src="{{item.image}}" mode="aspectFill"/>
+        <view class="goods-info">
+          <view class="goods-name">{{item.name}}</view>
+          <view class="goods-bottom">
+            <text class="price goods-price">{{item.price}}</text>
+            <text class="goods-count">x{{item.quantity}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备注 -->
+  <view class="section card">
+    <view class="section-title">
+      <text class="title-text">备注</text>
+      <text class="title-hint">（选填）</text>
+    </view>
+    <view class="remark-wrap">
+      <textarea class="remark-input" placeholder="口味偏好、不吃辣等要求可在此备注..." value="{{remark}}" bindinput="onRemarkInput" maxlength="100"/>
+    </view>
+  </view>
+
+  <!-- 价格明细 -->
+  <view class="section card">
+    <view class="price-detail">
+      <view class="price-item">
+        <text class="price-label">商品金额</text>
+        <text class="price-value">¥{{goodsAmountText}}</text>
+      </view>
+      <view class="price-item">
+        <text class="price-label">配送费</text>
+        <text class="price-value">¥{{deliveryFeeText}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 底部结算栏 -->
+<view class="bottom-bar">
+  <view class="bar-left">
+    <text class="total-label">合计：</text>
+    <text class="price total-price">{{totalAmountText}}</text>
+  </view>
+  <view class="bar-right">
+    <view class="submit-btn" bindtap="submitOrder">
+      <text class="submit-text">提交订单</text>
+    </view>
+  </view>
+</view>
